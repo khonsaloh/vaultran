@@ -15,19 +15,19 @@ Aunque `passage` y `pass` cifran el contenido de cada archivo, la estructura de 
 chmod +x pass_cloak.py
 
 # 1. Simular antes de renombrar nada (autodetecta age o gpg)
-./pass_cloak.py hide -l
+./pass_cloak.py hide
 
 # 2. Ofuscar todo el almacen (ideal antes de hacer passage git push / pass git push)
-./pass_cloak.py hide
+./pass_cloak.py hide --apply
 
 # 3. Buscar y consultar entradas sin desofuscar el disco
 ./pass_cloak.py find banco
 ./pass_cloak.py show gmail
 
 # 4. Restaurar carpetas y nombres originales
-./pass_cloak.py reveal
+./pass_cloak.py reveal --apply
 
 # Forzar motor concreto si tienes ambos almacenes:
-./pass_cloak.py -b age hide
+./pass_cloak.py -b age hide --apply
 ./pass_cloak.py -b gpg show gmail
 ```

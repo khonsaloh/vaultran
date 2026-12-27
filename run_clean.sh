@@ -1,8 +1,8 @@
 #!/bin/sh
 if [ -z "$1" ] || [ -z "$2" ]; then
     echo "Uso:"
-    echo "  ./run_clean.sh import <archivo.kdbx> [-l] [-r CARPETA] [-k keyfile]"
-    echo "  ./run_clean.sh export <salida.kdbx>  [-l] [-k keyfile]"
+    echo "  ./run_clean.sh import <archivo.kdbx> [--apply] [-r CARPETA] [-k keyfile]"
+    echo "  ./run_clean.sh export <salida.kdbx>  [--apply] [-k keyfile]"
     exit 1
 fi
 

@@ -58,22 +58,22 @@ Suite bidireccional ligera, segura y multihilo para migrar contraseñas y codigo
 chmod +x crypto_backend.py kdbx2pass.py pass2kdbx.py pass_cloak.py run_clean.sh
 
 # 1. KeePass (.kdbx) -> passage (age) o pass (gpg)
-./run_clean.sh import mi_base.kdbx -l            # Previsualizar rutas
-./run_clean.sh import mi_base.kdbx               # Autodetecta age o gpg
-./run_clean.sh import mi_base.kdbx -b age        # Forzar motor age (passage)
-./run_clean.sh import mi_base.kdbx -o "Correo"   # Filtrar por carpeta/texto
-./run_clean.sh import mi_base.kdbx -k llave.keyx # Con archivo llave
+./run_clean.sh import mi_base.kdbx            # Simular rutas (dry-run por defecto)
+./run_clean.sh import mi_base.kdbx --apply       # Ejecutar importacion real
+./run_clean.sh import mi_base.kdbx -b age --apply
+./run_clean.sh import mi_base.kdbx -o "Correo" --apply
+./run_clean.sh import mi_base.kdbx -k llave.keyx --apply
 
 # 2. passage (age) o pass (gpg) -> KeePass (.kdbx)
-./run_clean.sh export backup.kdbx -l             # Previsualizar entradas
-./run_clean.sh export backup.kdbx                # Exportar todo a .kdbx cifrado
-./run_clean.sh export backup.kdbx -b gpg         # Exportar desde pass (GPG)
+./run_clean.sh export backup.kdbx             # Simular entradas (dry-run por defecto)
+./run_clean.sh export backup.kdbx --apply        # Crear .kdbx real
+./run_clean.sh export backup.kdbx -b gpg --apply
 ```
 
 ## Opciones disponibles
 - `-b`, `--backend {age,gpg}`: fuerza el motor criptografico (por defecto autodetectado).
 - `-s`, `--store RUTA`: ruta personalizada del almacen (`~/.passage/store` o `~/.password-store`).
-- `-l`, `--dry-run`: simula las rutas sin modificar el almacen ni crear `.kdbx`.
+- `--apply`: aplica los cambios reales en disco (por defecto todos los comandos ejecutan una simulacion segura `dry-run` sin modificar nada).
 - `-o`, `--only TEXTO`: filtra entradas o grupos que contengan `TEXTO`.
 - `-k`, `--keyfile RUTA`: usa un archivo llave adicional (`.keyx` / `.key`).
 - `-r`, `--root CARPETA`: subcarpeta destino dentro del almacen (`import`).
